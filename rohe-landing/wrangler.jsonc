@@ -1,0 +1,9 @@
+{
+  // Deploys to the existing "welcome-page" Worker, which serves
+  // rohebysaleha.com and www.rohebysaleha.com.
+  "name": "welcome-page",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./public"
+  }
+}
