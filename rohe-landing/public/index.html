@@ -119,6 +119,16 @@
     display:flex; flex-direction:column; align-items:center;
     margin:0 0 clamp(2rem,4.5vw,3rem);
   }
+  .logo{
+    display:none;
+    width:min(52vw,300px);
+    max-width:100%;
+    max-height:300px;
+    height:auto;
+    object-fit:contain;
+    margin:0 auto;
+    mix-blend-mode:multiply;
+  }
   .wordmark{
     margin:0;
     font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;
@@ -209,6 +219,7 @@
 
   <main class="hero">
     <div class="lockup">
+      <img class="logo" id="brandLogo" src="/Final Logo png.png" alt="RŌHÉ by Saleha" width="800" height="400" />
       <div id="brandText">
         <h1 class="wordmark">RŌHÉ</h1>
         <div class="divider" aria-hidden="true"></div>
@@ -345,6 +356,27 @@
   window.addEventListener("orientationchange", function () {
     setTimeout(function () { resize(); paint(performance.now()); }, 250);
   });
+
+  // Prefer the supplied brand asset; retain the HTML wordmark as a fallback.
+  var brandLogo = document.getElementById("brandLogo");
+  var brandText = document.getElementById("brandText");
+
+  function showLogo() {
+    brandLogo.style.display = "block";
+    brandText.hidden = true;
+  }
+
+  if (brandLogo) {
+    if (brandLogo.complete && brandLogo.naturalWidth > 0) {
+      showLogo();
+    } else {
+      brandLogo.addEventListener("load", showLogo);
+      brandLogo.addEventListener("error", function () {
+        brandLogo.style.display = "none";
+        brandText.hidden = false;
+      });
+    }
+  }
 
   var toggle = document.getElementById("menuToggle");
   var closeBtn = document.getElementById("menuClose");
